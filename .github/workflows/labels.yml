@@ -8,32 +8,19 @@ concurrency:
 permissions:
   contents: read
 
-on:
-  push:
-    branches:
-      - 'master'
-    paths:
-      - '.github/labels.yml'
-      - '.github/workflows/labels.yml'
-  pull_request:
-    paths:
-      - '.github/labels.yml'
-      - '.github/workflows/labels.yml'
-
+on: push
 jobs:
   labeler:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       # same as global permissions
       contents: read
       # required to update labels
       issues: write
     steps:
-      -
-        name: Checkout
+      - name: Checkout
         uses: actions/checkout@v4
-      -
-        name: Run Labeler
+      - name: Run Labeler
         uses: crazy-max/ghaction-github-labeler@v5
         with:
           dry-run: ${{ github.event_name == 'pull_request' }}
